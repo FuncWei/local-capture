@@ -4,7 +4,7 @@
 
 Record a tab, window, or full screen, trim the start and end locally, add mic or tab audio, and export MP4 or WebM — without an account, cloud upload, watermark, or install-time permissions.
 
-[Install Local Capture on the Chrome Web Store](https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf)
+**Live page:** [local-capture-site.funcwei.workers.dev](https://local-capture-site.funcwei.workers.dev/) · **Install:** [Local Capture on the Chrome Web Store](https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf)
 
 ## Why Local Capture
 
