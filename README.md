@@ -48,3 +48,7 @@ Local Capture does not collect, transmit, or sell recordings, page data, or pers
 [Local Capture — Screen Recorder on Chrome Web Store](https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf)
 
 If you have feedback or run into an issue, please share it through the Chrome Web Store listing.
+
+## Listings
+
+<a href="https://fazier.com" target="_blank"><img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light" width="120" alt="Fazier badge" /></a>
