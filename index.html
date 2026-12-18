@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local Capture — Free zero-permission Chrome screen recorder</title>
+    <meta
+      name="description"
+      content="Free local-first Chrome screen recorder. Record a tab, window, or screen, trim locally, mix mic and tab audio, and export MP4 or WebM without an account, upload, watermark, or manifest permissions."
+    />
+    <link rel="icon" href="icon.png" type="image/png" />
+    <style>
+      :root {
+        --ink: #17171c;
+        --muted: #5d6070;
+        --paper: #ffffff;
+        --mist: #f6f7fb;
+        --line: #e4e6ef;
+        --accent: #6c4df6;
+        --accent-2: #0f9f8f;
+        --shadow: 0 18px 55px rgba(25, 29, 56, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family:
+          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      img,
+      video {
+        max-width: 100%;
+        height: auto;
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .hero {
+        color: #fff;
+        background:
+          radial-gradient(circle at 15% 5%, rgba(108, 77, 246, 0.42), transparent 32rem),
+          radial-gradient(circle at 88% 22%, rgba(15, 159, 143, 0.32), transparent 28rem),
+          #111217;
+        padding: 26px 0 76px;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+        text-decoration: none;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.95rem;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        align-items: center;
+        gap: 56px;
+        padding-top: 68px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 20px;
+        color: #a9f0d6;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 8px;
+        height: 8px;
+        border-radius: 99px;
+        background: #35d39a;
+        content: "";
+      }
+
+      h1 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(2.6rem, 6vw, 4.7rem);
+        line-height: 1.03;
+        letter-spacing: -0.055em;
+      }
+
+      .hero-copy {
+        max-width: 640px;
+        margin: 24px 0 0;
+        color: rgba(255, 255, 255, 0.74);
+        font-size: clamp(1.05rem, 2vw, 1.24rem);
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 50px;
+        padding: 0 21px;
+        border: 1px solid transparent;
+        border-radius: 12px;
+        font-weight: 740;
+        text-decoration: none;
+        transition:
+          transform 150ms ease,
+          background-color 150ms ease,
+          border-color 150ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        color: #17171c;
+        background: #fff;
+      }
+
+      .btn-secondary {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 24px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .trust li {
+        padding: 6px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 99px;
+        color: rgba(255, 255, 255, 0.83);
+        background: rgba(255, 255, 255, 0.055);
+        font-size: 0.84rem;
+      }
+
+      .demo-card {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.34);
+      }
+
+      .demo-card video {
+        display: block;
+        width: 100%;
+        background: #0b0c10;
+      }
+
+      .demo-caption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 17px;
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 0.86rem;
+      }
+
+      main section {
+        padding: 88px 0;
+      }
+
+      .section-kicker {
+        margin: 0 0 11px;
+        color: var(--accent);
+        font-size: 0.83rem;
+        font-weight: 780;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.15rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .lead {
+        max-width: 680px;
+        margin: 17px 0 0;
+        color: var(--muted);
+        font-size: 1.08rem;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 42px;
+      }
+
+      .card {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fff, #fbfbfe);
+      }
+
+      .card-number {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        place-items: center;
+        color: #fff;
+        background: var(--ink);
+        font-size: 0.82rem;
+        font-weight: 780;
+      }
+
+      .card h3 {
+        margin: 0 0 9px;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.96rem;
+      }
+
+      .alt {
+        background: var(--mist);
+      }
+
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 42px;
+      }
+
+      .shots figure {
+        overflow: hidden;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 10px 35px rgba(25, 29, 56, 0.07);
+      }
+
+      .shots img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+
+      .shots figcaption {
+        padding: 13px 15px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+
+      .statement {
+        color: #fff;
+        background:
+          radial-gradient(circle at 80% 15%, rgba(108, 77, 246, 0.26), transparent 28rem),
+          #111217;
+      }
+
+      .statement .lead {
+        color: rgba(255, 255, 255, 0.68);
+      }
+
+      .plain-list {
+        margin: 30px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .plain-list li {
+        padding: 15px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .plain-list li:last-child {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .limits {
+        padding: 24px 26px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: #fff;
+      }
+
+      .limits h3 {
+        margin: 0 0 12px;
+        font-size: 1.08rem;
+      }
+
+      .limits ul {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+      }
+
+      .limits li + li {
+        margin-top: 8px;
+      }
+
+      .cta {
+        padding: 74px 0 82px;
+        text-align: center;
+      }
+
+      .cta h2 {
+        margin-inline: auto;
+      }
+
+      .cta .lead {
+        margin-inline: auto;
+      }
+
+      .cta .actions {
+        justify-content: center;
+      }
+
+      .cta .btn-primary {
+        color: #fff;
+        background: var(--ink);
+      }
+
+      .cta .btn-secondary {
+        color: var(--ink);
+        border-color: var(--line);
+        background: #fff;
+      }
+
+      footer {
+        padding: 30px 0 36px;
+        border-top: 1px solid var(--line);
+      }
+
+      .footer-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      @media (max-width: 880px) {
+        .hero-grid,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-grid {
+          gap: 42px;
+          padding-top: 48px;
+        }
+
+        .shots {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links a:not(:last-child) {
+          display: none;
+        }
+      }
+
+      @media (max-width: 620px) {
+        .hero {
+          padding-bottom: 54px;
+        }
+
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        main section {
+          padding: 64px 0;
+        }
+
+        .footer-row {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero">
+      <header>
+        <div class="wrap nav">
+          <a class="brand" href="#top">
+            <img src="icon.png" alt="" />
+            <span>Local Capture</span>
+          </a>
+          <nav class="nav-links" aria-label="Site links">
+            <a href="#demo">Demo</a>
+            <a href="#features">Features</a>
+            <a
+              href="https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf"
+              >Chrome Web Store</a
+            >
+          </nav>
+        </div>
+      </header>
+
+      <div class="wrap hero-grid" id="top">
+        <div>
+          <p class="eyebrow">Free · Local-first · Chrome</p>
+          <h1>Record, trim, and export locally.</h1>
+          <p class="hero-copy">
+            A free Chrome screen recorder for quick bug reports, demos, and
+            tutorials. Capture a tab, window, or screen, trim the clip, mix
+            microphone and tab audio, and save MP4 or WebM—without an account,
+            upload, watermark, or manifest permissions.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf"
+              >Install free on Chrome</a
+            >
+            <a class="btn btn-secondary" href="https://github.com/FuncWei/local-capture"
+              >Source &amp; docs</a
+            >
+          </div>
+          <ul class="trust" aria-label="Key guarantees">
+            <li>Zero manifest permissions</li>
+            <li>No account</li>
+            <li>No upload</li>
+            <li>No watermark</li>
+          </ul>
+        </div>
+
+        <div class="demo-card" id="demo">
+          <video
+            controls
+            muted
+            playsinline
+            preload="metadata"
+            poster="screenshots/local-capture-1-start.png"
+            aria-label="Silent demo of Local Capture 0.3.0"
+          >
+            <source src="media/local-capture-demo.mp4" type="video/mp4" />
+            Your browser does not support HTML video.
+          </video>
+          <div class="demo-caption">
+            <span>Real Local Capture 0.3.0 UI · 13-second silent demo</span>
+            <span>1280 × 720</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <section id="features">
+        <div class="wrap">
+          <p class="section-kicker">Built for quick clips</p>
+          <h2>Everything you need to save a clean recording. Nothing you don’t.</h2>
+          <p class="lead">
+            No cloud dashboard or timeline editor. Local Capture stays focused
+            on the short workflow between “press record” and “send the file.”
+          </p>
+          <div class="cards">
+            <article class="card">
+              <div class="card-number">01</div>
+              <h3>Zero manifest permissions</h3>
+              <p>
+                Chrome asks for screen or microphone access only when you press
+                Record. Nothing is pre-authorized at install time.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-number">02</div>
+              <h3>Local-first by design</h3>
+              <p>
+                Recording, trimming, audio mixing, and MP4/WebM export stay on
+                your device. No account, analytics, ads, or remote code.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-number">03</div>
+              <h3>Trim before you save</h3>
+              <p>
+                Set start and end points in the preview, check the segment, and
+                export only the part you need.
+              </p>
+            </article>
+            <article class="card">
+              <div class="card-number">04</div>
+              <h3>Audio that fits the job</h3>
+              <p>
+                Choose no audio, microphone, tab/system audio, or both mixed
+                locally. Optional 3-second countdown and pause/resume are built
+                in.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt">
+        <div class="wrap">
+          <p class="section-kicker">Inside the extension</p>
+          <h2>Pick what to share. Record. Trim. Export.</h2>
+          <div class="shots">
+            <figure>
+              <img
+                src="screenshots/local-capture-1-start.png"
+                alt="Local Capture start screen with audio source, countdown, and format controls"
+              />
+              <figcaption>Choose audio, countdown, and MP4 or WebM.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="screenshots/local-capture-2-recording.png"
+                alt="Local Capture recording HUD with pause, resume, stop, and local buffer"
+              />
+              <figcaption>Pause, resume, or stop from a compact local HUD.</figcaption>
+            </figure>
+            <figure>
+              <img
+                src="screenshots/local-capture-3-download.png"
+                alt="Local Capture preview with start and end trim and export controls"
+              />
+              <figcaption>Trim locally, then export the exact segment.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="statement">
+        <div class="wrap split">
+          <div>
+            <p class="section-kicker">Why this exists</p>
+            <h2>A screen recorder shouldn’t need a cloud account to save 20 seconds of UI.</h2>
+            <p class="lead">
+              Local Capture is built for the ordinary case: capture something
+              already happening in Chrome, remove the dead air, and get a file
+              you can paste into Slack, a ticket, or a doc.
+            </p>
+          </div>
+          <div>
+            <ul class="plain-list">
+              <li>Record a Chrome tab, application window, or full screen.</li>
+              <li>Use microphone, tab/system audio, or both mixed locally.</li>
+              <li>Preview and trim the start and end before exporting.</li>
+              <li>Save MP4 for chat and QuickTime, or WebM directly.</li>
+              <li>Keep recordings entirely on your machine.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap split">
+          <div>
+            <p class="section-kicker">Transparent limits</p>
+            <h2>Clear about what it is—and what it isn’t.</h2>
+            <p class="lead">
+              Local Capture is deliberately small. If your workflow needs cloud
+              sharing, a webcam bubble, or multi-track editing, a full editor
+              will be a better fit.
+            </p>
+          </div>
+          <div class="limits">
+            <h3>Current scope</h3>
+            <ul>
+              <li>No account, cloud storage, or share links.</li>
+              <li>No webcam bubble or multi-track timeline editor.</li>
+              <li>Desktop Chrome only.</li>
+              <li>
+                Recording length is limited by available browser memory;
+                download the file before closing the recording tab.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="alt cta">
+        <div class="wrap">
+          <p class="section-kicker">Ready when you are</p>
+          <h2>Try Local Capture on your next quick recording.</h2>
+          <p class="lead">
+            Free, local, and no account. Install it from the Chrome Web Store
+            and keep the clip on your machine.
+          </p>
+          <div class="actions">
+            <a
+              class="btn btn-primary"
+              href="https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf"
+              >Install Local Capture</a
+            >
+            <a
+              class="btn btn-secondary"
+              href="https://gist.github.com/FuncWei/66b55d32b47d54a7a5e3175adb96e1de"
+              >Read the privacy policy</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-row">
+        <div>
+          <strong>Local Capture</strong> · A local-first Chrome screen recorder.
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/FuncWei/local-capture">GitHub</a>
+          <a
+            href="https://chromewebstore.google.com/detail/local-capture-%E2%80%94-screen-re/aoldkelfhgdfijllpkbhiaeeapmclgcf"
+            >Chrome Web Store</a
+          >
+          <a href="https://gist.github.com/FuncWei/66b55d32b47d54a7a5e3175adb96e1de"
+            >Privacy</a
+          >
+          <a
+            class="badge"
+            href="https://fazier.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+              width="120"
+              alt="Fazier badge"
+            />
+          </a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
